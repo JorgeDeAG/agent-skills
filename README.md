@@ -2,11 +2,15 @@
 
 Skills for AI agents, in the open Agent Skills format (`SKILL.md` plus optional
 `scripts/`, `references/` and `assets/`). The same folder works in Muse, Claude Code,
-OpenAI Codex and Gemini CLI; only the destination folder changes.
+OpenAI Codex and Gemini CLI; only the destination folder changes. Models without a
+skills loader of their own, such as DeepSeek, use them through an agent that reads
+`SKILL.md` folders (Claude Code, Codex or OpenCode pointed at the DeepSeek API).
 
 Skills para agentes de IA, en el formato abierto Agent Skills (`SKILL.md` más
 `scripts/`, `references/` y `assets/` opcionales). La misma carpeta vale para Muse,
-Claude Code, OpenAI Codex y Gemini CLI; solo cambia la carpeta de destino.
+Claude Code, OpenAI Codex y Gemini CLI; solo cambia la carpeta de destino. Los modelos
+sin cargador de skills propio, como DeepSeek, las usan a través de un agente que lea
+carpetas `SKILL.md` (Claude Code, Codex u OpenCode apuntando a la API de DeepSeek).
 
 ## Skills
 
