@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<!-- HTML presentation made by the explainer-video engine (scripts/presentation.py): a 1920x1080 stage
+     whose scenes follow the narration audio. Scenes: <name>.scenes.html. Do not edit the built page. -->
+<style>
+  {{FONT_FACE}}
+  :root {
+    {{STYLE_VARS}}
+    --bar: 64px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--page); color: var(--text); overflow: hidden;
+    font-family: {{FONT_FAMILY}}; font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "lnum" 1; }
+  button, select { font: inherit; }
+
+  /* ---------- stage ---------- */
+  #view { position: fixed; inset: 0 0 var(--bar) 0; display: grid; place-items: center; }
+  #stage { position: relative; width: 1920px; height: 1080px; transform-origin: center; overflow: hidden; background: var(--navy); flex: none; }
+  .scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .45s linear; }
+  .scene.show { visibility: visible; }
+  .scene.vis { opacity: 1; }
+  .bg-dark { {{BG_DARK}} }
+  .bg-chev { {{BG_CHEV}} }
+  .bg-cold { background: radial-gradient(ellipse at 50% 45%, var(--navy2), var(--page) 75%); }
+  .logo { position: absolute; left: 60px; bottom: 34px; height: 30px; opacity: .85; }
+  .logo.top { top: 44px; bottom: auto; }
+
+  /* ---------- reveal: .a with data-cue (sentence of the scene, from 0), data-d (delay s), data-off (hide at cue) ---------- */
+  .a { opacity: 0; transform: translateY(26px); transition: opacity .6s ease-out, transform .6s cubic-bezier(.2,.7,.2,1); }
+  .a.on { opacity: 1; transform: none; }
+  .a.off { opacity: 0; transform: translateY(-14px); }
+  tr.a { transform: none; }
+  /* .now: highlighted while its own sentence is spoken (data-cue..data-until, default: its cue only) */
+  .now-able { transition: background-color .35s, box-shadow .35s; }
+  .now-able.now { background-color: rgba(56,189,248,.13); box-shadow: inset 4px 0 0 var(--mint); }
+
+  /* ---------- text ---------- */
+  .kicker { font-size: 22px; letter-spacing: .16em; text-transform: uppercase; color: var(--mint); font-weight: 700; }
+  .h { position: absolute; left: 80px; top: 52px; }
+  .h .title { font-size: 50px; font-weight: 700; margin-top: 10px; letter-spacing: -.3px; }
+  .h .rule { width: 90px; height: 4px; margin-top: 16px; background: linear-gradient(90deg, var(--mint), var(--peach)); }
+  .muted { color: var(--muted); } .dim { color: var(--dim); } .mint { color: var(--mint); } .peach { color: var(--peach); }
+  .ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--bad); } .white { color: #fff; }
+  .big { font-size: 46px; font-weight: 800; color: #fff; }
+
+  /* ---------- cards and pills ---------- */
+  .card { position: absolute; background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--card-radius, 20px); clip-path: var(--card-clip, none);
+    box-shadow: 0 18px 44px rgba(0,0,0,.28); }
+  .card > .in { height: 100%; padding: 28px 34px; border-radius: inherit; }
+  .card.hot { background: var(--card-hi); border-color: color-mix(in srgb, var(--mint) 55%, var(--line)); }
+  .card.amber { border-color: color-mix(in srgb, var(--warn) 55%, var(--line)); box-shadow: inset 4px 0 0 var(--warn), 0 18px 44px rgba(0,0,0,.28); }
+  .card.green { border-color: color-mix(in srgb, var(--ok) 55%, var(--line)); box-shadow: inset 4px 0 0 var(--ok), 0 18px 44px rgba(0,0,0,.28); }
+  .card.red { border-color: color-mix(in srgb, var(--bad) 55%, var(--line)); box-shadow: inset 4px 0 0 var(--bad), 0 18px 44px rgba(0,0,0,.28); }
+  .card h3 { margin: 0 0 10px; font-size: 32px; font-weight: 700; }
+  .card p { margin: 0; font-size: 24px; line-height: 1.4; color: var(--muted); }
+  .card p + p { margin-top: 8px; }
+  .pill { display: inline-block; border: 1.5px solid color-mix(in srgb, var(--mint) 65%, transparent); color: var(--mint); border-radius: 999px; padding: 8px 24px; font-size: 24px; font-weight: 600; background: rgba(56,189,248,.09); }
+  .pill.small { font-size: 19px; padding: 5px 16px; border-width: 1.5px; }
+  .pill.amber { border-color: var(--warn); color: var(--warn); background: rgba(251,191,36,.09); }
+  .pill.green { border-color: var(--ok); color: var(--ok); background: rgba(52,211,153,.09); }
+  .pill.red { border-color: var(--bad); color: var(--bad); background: rgba(248,113,113,.09); }
+  .pill.muted { border-color: var(--line); color: var(--muted); background: transparent; }
+  .row { position: absolute; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  /* .stack: cards and pills one under the other, each card as tall as its content (no empty card
+     bottoms, no guessed heights). <div class="stack" style="top:230px"> card, card, pill </div> */
+  .stack { position: absolute; left: 80px; width: 1760px; display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+  .stack > .card { position: relative; left: auto; top: auto; width: 100%; height: auto; }
+  .stack > .card > .in { height: auto; }
+
+  /* ---------- tables ---------- */
+  table.t { border-collapse: collapse; width: 100%; font-size: 23px; }
+  table.t th { text-align: left; font-size: 17px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); padding: 8px 14px; }
+  table.t td { padding: 10px 14px; border-top: 1px solid var(--line); }
+  table.t td.n, table.t th.n { text-align: right; white-space: nowrap; }
+  table.t td.c, table.t th.c { text-align: center; }
+  table.t td.key { color: var(--mint); font-weight: 600; white-space: nowrap; }
+  table.t tr.sum td { font-weight: 700; border-top: 2px solid var(--line); }
+  table.t tr.hl td { background: rgba(56,189,248,.10); }
+  table.t td small { display: block; font-size: .72em; color: var(--muted); font-weight: 500; margin-top: 2px; }
+
+  /* ---------- comparison table: label | A | verdict | B | difference ---------- */
+  table.cmp th.side { font-size: 20px; color: #fff; letter-spacing: .1em; }
+  table.cmp th.side.b { color: var(--mint); }
+  table.cmp td.va, table.cmp td.vb { font-weight: 700; color: #fff; }
+  table.cmp td.vb { color: var(--mint); }
+  .vd { width: 64px; text-align: center; }
+  .vd i { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-style: normal; font-weight: 700; font-size: 28px; line-height: 1;
+    font-family: "Segoe UI", Arial, sans-serif; }   /* brand fonts often lack ≠ */
+  .vd i.eq { color: var(--ok); border: 2px solid var(--ok); background: rgba(52,211,153,.12); }
+  .vd i.ne { color: var(--warn); border: 2px solid var(--warn); background: rgba(251,191,36,.12); }
+
+  /* ---------- diverging bars (.brow with --w, .b.neg / .b.pos) ---------- */
+  .bars { position: absolute; left: 80px; top: 250px; width: 1760px; }
+  .brow { position: relative; height: 104px; }
+  .brow .lbl { position: absolute; left: 0; top: 22px; width: 420px; font-size: 27px; font-weight: 600; }
+  .brow .lbl small { display: block; font-size: 19px; font-weight: 500; color: var(--muted); margin-top: 4px; }
+  .brow .axis { position: absolute; left: 1300px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+  .brow .b { position: absolute; top: 30px; height: 40px; transition: width 1.1s cubic-bezier(.2,.7,.2,1); width: 0; }
+  .brow .b.neg { right: 460px; background: var(--bad); }
+  .brow .b.pos { left: 1302px; background: var(--ok); }
+  .brow.on .b { width: var(--w); }
+  .brow .v { position: absolute; top: 28px; font-size: 30px; font-weight: 800; white-space: nowrap; }
+
+  /* ---------- people chips ---------- */
+  .people { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .chip { width: 118px; height: 92px; border: 2px solid var(--line); border-radius: 10px; display: grid; place-items: center; text-align: center; font-size: 20px; font-weight: 700; background: var(--card); }
+  .chip small { display: block; font-size: 15px; font-weight: 500; color: var(--muted); }
+  .chip.mini { width: 54px; height: 38px; font-size: 14px; border-radius: 7px; display: inline-grid; margin: 0 4px 0 0; vertical-align: middle; }
+  .chip.qa { border-color: #7DD3FC; } .chip.ba { border-color: var(--peach); } .chip.dev { border-color: var(--mint); } .chip.pr { border-color: var(--warn); }
+  .chip.miss { border-style: dashed; opacity: .35; }
+  .chip.extra { box-shadow: 0 0 0 3px var(--warn) inset; }
+
+  /* ---------- timeline ---------- */
+  .tl { position: absolute; left: 80px; top: 720px; width: 1760px; height: 200px; }
+  .tl .rail { position: absolute; left: 0; right: 0; top: 60px; height: 4px; background: var(--line); }
+  .tl .pt { position: absolute; top: 44px; width: 36px; height: 36px; border-radius: 50%; background: var(--card-hi); border: 3px solid var(--mint); transform: translateX(-18px); }
+  .tl .pt.amber { border-color: var(--warn); }
+  .tl .lab { position: absolute; top: 96px; width: 360px; transform: translateX(-180px); text-align: center; font-size: 22px; color: var(--muted); }
+  .tl .lab b { display: block; color: #fff; font-size: 26px; margin-bottom: 4px; }
+
+  /* ---------- checklist, numbered cards ---------- */
+  .check { display: flex; align-items: center; gap: 18px; font-size: 30px; font-weight: 600; margin: 0 0 22px; }
+  .check .tick { width: 44px; height: 44px; border-radius: 50%; background: rgba(61,220,151,.15); border: 2px solid var(--ok); color: var(--ok); display: grid; place-items: center; font-size: 26px; flex: none; }
+  .num { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--mint); color: var(--mint); font-size: 26px; font-weight: 800; margin-bottom: 14px; }
+
+  /* ---------- full-screen cards: cold open, title, chapter, closing ---------- */
+  .center { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .cold .line { position: absolute; left: 0; right: 0; top: 470px; text-align: center; font-size: 92px; font-weight: 800; letter-spacing: -1px; }
+  .cold .line small { display: block; font-size: 30px; font-weight: 600; letter-spacing: .2em; color: var(--muted); margin-bottom: 14px; }
+  .chap .no { font-size: 26px; letter-spacing: .5em; color: var(--mint); font-weight: 700; }
+  .chap .name { font-size: 92px; font-weight: 800; margin-top: 22px; letter-spacing: -.5px; }
+  .chap .bar { width: 240px; height: 5px; margin: 26px auto 22px; background: linear-gradient(90deg, var(--mint), var(--peach)); }
+  .chap .sub { font-size: 36px; color: var(--muted); }
+
+  /* ---------- application screens: a light panel with the application's real labels ----------
+     .app > .top (title bar, breadcrumb) + .body + .ftr (Save row). No height: it grows with its content.
+     Accent on the light panel: --app-accent (the brand's primary, readable on white). */
+  .app { --app-accent: var(--primary); position: absolute; background: #fff; color: #1F2937; border-radius: 14px;
+    box-shadow: 0 18px 50px rgba(0,0,0,.35); overflow: hidden; font-size: 22px; line-height: 1.35; }
+  .stack > .app { position: relative; width: 100%; }
+  .app .top { display: flex; align-items: center; gap: 12px; padding: 14px 24px; background: #F3F4F6; border-bottom: 1px solid #E5E7EB;
+    font-size: 19px; font-weight: 600; color: #4B5563; }
+  .app .top b { color: #111827; } .app .top .x { margin-left: auto; color: #9CA3AF; font-size: 24px; }
+  .app .body { position: relative; padding: 22px 28px; }
+  .app .ftr { display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding: 14px 24px; border-top: 1px solid #E5E7EB; background: #F9FAFB; }
+  .app .muted, .app small { color: #6B7280; }
+  .app .now-able.now { background-color: rgba(24,51,255,.07); box-shadow: inset 4px 0 0 var(--app-accent); }
+  .tabs { display: flex; gap: 30px; border-bottom: 2px solid #E5E7EB; margin-bottom: 20px; }
+  .tabs span { padding: 10px 2px; margin-bottom: -2px; border-bottom: 3px solid transparent; color: #6B7280; font-weight: 600; font-size: 20px; }
+  .tabs span.on { color: #111827; border-bottom-color: var(--app-accent); }
+  table.ui { border-collapse: collapse; width: 100%; font-size: 20px; }
+  table.ui th { text-align: left; font-size: 16px; font-weight: 600; color: #6B7280; padding: 9px 12px; background: #F9FAFB; border-bottom: 2px solid #E5E7EB; }
+  table.ui td { padding: 10px 12px; border-bottom: 1px solid #E5E7EB; }
+  table.ui td.n, table.ui th.n { text-align: right; white-space: nowrap; }
+  table.ui tfoot td { font-weight: 700; border-top: 2px solid #D1D5DB; border-bottom: 0; }
+  table.ui small { display: block; font-size: .78em; margin-top: 2px; }
+  .fld { margin: 0 0 16px; }
+  .fld label { display: block; font-size: 16px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+  .fld .v { min-height: 48px; padding: 10px 14px; border: 1px solid #D1D5DB; border-radius: 6px; background: #fff; font-size: 21px; color: #111827; }
+  .fld .v.empty { color: #9CA3AF; }
+  .fld .h2 { font-size: 15px; color: #6B7280; margin-top: 5px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  .cbx { display: flex; align-items: flex-start; gap: 14px; padding: 9px 0; font-size: 21px; }
+  .cbx .b { flex: none; width: 26px; height: 26px; margin-top: 2px; border: 2px solid #9CA3AF; border-radius: 5px; display: grid; place-items: center;
+    color: #fff; font: 800 18px/1 "Segoe UI Symbol", "Segoe UI", Arial, sans-serif; }
+  .cbx .b.on { background: var(--app-accent); border-color: var(--app-accent); }
+  .cbx .b.on::after { content: "✓"; }
+  .cbx .b.off { background: #F3F4F6; border-color: #D1D5DB; }
+  .cbx .b.off + .t2 { color: #9CA3AF; }
+  .cbx .t2 { flex: 1; } .cbx .t2 .p { float: right; font-weight: 700; margin-left: 18px; }
+  .cbx .t2 small { display: block; font-size: .75em; }
+  .btn { display: inline-block; padding: 10px 22px; border-radius: 6px; border: 2px solid var(--app-accent); background: var(--app-accent); color: #fff; font-weight: 700; font-size: 19px; }
+  .btn.ghost { background: #fff; color: #374151; border-color: #D1D5DB; }
+  .btn.red { background: #DC2626; border-color: #DC2626; }
+  /* .callout: outline around the control the voice talks about; .ring: the same, only while .now */
+  .callout, .ring.now { outline: 4px solid var(--warn); outline-offset: 5px; border-radius: 6px; }
+  .ring { transition: outline-color .35s; }
+  .toast { position: absolute; right: 24px; bottom: 24px; max-width: 680px; padding: 14px 20px; border-radius: 8px; border: 1px solid #A7F3D0; border-left: 6px solid #10B981;
+    background: #ECFDF5; color: #065F46; font-size: 19px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  .spill { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 16px; font-weight: 700; white-space: nowrap; }
+  .spill.warn { background: #FEF3C7; color: #92400E; } .spill.ok { background: #D1FAE5; color: #065F46; }
+  .spill.info { background: #DBEAFE; color: #1E40AF; } .spill.bad { background: #FEE2E2; color: #991B1B; }
+  /* .gantt: versions over months. Every position comes from the same variables as the columns:
+     --months on .gantt, --from/--to (month index, from 0) on .grow, --at on .cut and .cutlbl. */
+  .gantt { --lblw: 300px; position: relative; font-size: 19px; }
+  .gantt .months { display: grid; grid-template-columns: repeat(var(--months), 1fr); margin-left: var(--lblw); color: #6B7280; font-weight: 600; font-size: 16px; padding-bottom: 8px; border-bottom: 1px solid #E5E7EB; }
+  .gantt .months span { padding-left: 10px; }
+  .gantt .grow { position: relative; height: 58px; }
+  .gantt .grow .lbl { position: absolute; left: 0; top: 14px; width: calc(var(--lblw) - 16px); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gantt .grow .seg { position: absolute; top: 14px; height: 30px; border-radius: 6px; background: var(--app-accent, var(--primary));
+    left: calc(var(--lblw) + (100% - var(--lblw)) * var(--from) / var(--months)); width: calc((100% - var(--lblw)) * (var(--to) - var(--from)) / var(--months)); }
+  .gantt .grow .seg.old { background: #9CA3AF; }
+  .gantt .cut { position: absolute; top: 0; bottom: 0; width: 3px; background: #DC2626; left: calc(var(--lblw) + (100% - var(--lblw)) * var(--at) / var(--months)); }
+  .gantt .cutlbl { position: absolute; bottom: -34px; transform: translateX(-50%); color: #DC2626; font-weight: 700; font-size: 17px; white-space: nowrap;
+    left: calc(var(--lblw) + (100% - var(--lblw)) * var(--at) / var(--months)); }
+  /* options overview and combination matrix */
+  .card.opt .tag { display: inline-block; font-size: 17px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mint); margin-bottom: 10px; }
+  .card.opt .concept { font-size: 28px; font-weight: 700; }
+  .card.opt .calc { font-size: 21px; color: var(--muted); margin-top: 6px; }
+  .card.opt .amt { font-size: 40px; font-weight: 800; margin-top: 14px; }
+  table.mx { border-collapse: collapse; width: 100%; font-size: 23px; }
+  table.mx th { font-size: 17px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); padding: 8px 14px; text-align: center; }
+  table.mx th:first-child, table.mx td:first-child { text-align: left; }
+  table.mx td { padding: 12px 14px; border-top: 1px solid var(--line); text-align: center; }
+  table.mx td.yes { color: var(--ok); font-weight: 800; } table.mx td.no { color: var(--dim); }
+
+  /* ---------- player ---------- */
+  #caption { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--bar) + 22px); max-width: min(1100px, 92vw);
+    text-align: center; font-size: clamp(15px, 1.6vw, 22px); line-height: 1.35; background: rgba(5,8,15,.82); padding: 8px 16px; border-radius: 10px; pointer-events: none; }
+  #caption:empty { display: none; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; height: var(--bar); display: flex; align-items: center; gap: 12px; padding: 0 16px;
+    background: var(--page); border-top: 1px solid var(--line); }
+  #bar button, #bar select { color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; font-size: 14px; }
+  #bar select option { background: var(--navy); }
+  #bar button:hover, #bar button:focus-visible, #bar select:focus-visible { border-color: var(--mint); outline: none; }
+  #bar button[aria-current="true"] { background: rgba(56,189,248,.16); border-color: var(--mint); }
+  #play { width: 44px; height: 40px; font-size: 18px; }
+  #fs { width: 44px; height: 40px; padding: 0; display: grid; place-items: center; }
+  #fs[aria-pressed="true"] { background: rgba(56,189,248,.16); border-color: var(--mint); }
+  /* immersive mode: simulated full screen where the browser does not allow it (iPhone) */
+  body.immersive #view, body.immersive #start { inset: 0; }
+  body.immersive #bar { transition: opacity .3s; background: rgba(7,11,20,.9); }
+  body.immersive.ui-hidden #bar { opacity: 0; pointer-events: none; }
+  body.immersive.ui-hidden #caption { bottom: 22px; }
+  #fsHint { position: fixed; left: 50%; top: 16px; transform: translateX(-50%); max-width: min(560px, 92vw); z-index: 6;
+    background: rgba(10,15,26,.95); border: 1px solid var(--mint); border-radius: 12px; padding: 10px 14px; font-size: 15px; line-height: 1.4; text-align: center; }
+  #fsHint[hidden] { display: none; }
+  #time { font-size: 13px; color: var(--muted); min-width: 92px; }
+  #track { position: relative; flex: 1; min-width: 80px; height: 28px; cursor: pointer; }
+  #track .rail { position: absolute; left: 0; right: 0; top: 12px; height: 4px; background: rgba(169,183,204,.28); border-radius: 2px; }
+  #track .fill { position: absolute; left: 0; top: 12px; height: 4px; background: var(--mint); border-radius: 2px; }
+  #track .mark { position: absolute; top: 6px; width: 2px; height: 16px; background: var(--peach); }
+  #chapters { display: flex; gap: 6px; }
+  #start { position: fixed; inset: 0 0 var(--bar) 0; display: grid; place-items: center; background: rgba(5,8,15,.45); z-index: 5; }
+  #start button { font-size: 22px; padding: 16px 30px; color: var(--text); border: 1.5px solid var(--mint); border-radius: 14px; background: var(--card-hi); box-shadow: 0 18px 44px rgba(0,0,0,.35); cursor: pointer; }
+  @media (max-width: 1100px) { #chapters { display: none; } }
+</style>
+{{EXTRA_HEAD}}
+</head>
+<body>
+<div id="view"><div id="stage">
+{{SCENES}}
+</div></div>
+
+<div id="caption" aria-live="polite"></div>
+<div id="fsHint" role="status" hidden></div>
+<div id="start"><button type="button" id="startBtn"></button></div>
+<div id="bar">
+  <button type="button" id="play">▶</button>
+  <span id="time">0:00 / 0:00</span>
+  <div id="track" role="slider" tabindex="0"><div class="rail"></div><div class="fill" id="fill"></div></div>
+  <div id="chapters"></div>
+  <select id="lang"></select>
+  <button type="button" id="fs" title="F"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<audio id="audio" preload="auto" src="{{AUDIO}}"></audio>
+
+<script>
+const TL = /*{{TIMELINE}}*/null;
+const UI = /*{{UI}}*/null;
+const audio = document.getElementById('audio');
+const stage = document.getElementById('stage');
+const body = document.body;
+const FADE = 0.45;
+const $ = id => document.getElementById(id);
+
+// UI texts in the page's language
+$('startBtn').textContent = '▶ ' + UI.play; $('play').setAttribute('aria-label', UI.play);
+$('track').setAttribute('aria-label', UI.position); $('lang').setAttribute('aria-label', UI.subtitles);
+$('fs').setAttribute('aria-label', UI.fullscreen); $('fsHint').textContent = UI.fsHint;
+const langSel = $('lang');
+for (const code of TL.subOrder) {
+  const o = document.createElement('option'); o.value = code; o.textContent = TL.subNames[code]; langSel.appendChild(o);
+}
+{ const o = document.createElement('option'); o.value = ''; o.textContent = UI.noSubs; langSel.appendChild(o); }
+langSel.value = TL.defaultSubs;
+try { const saved = localStorage.getItem(TL.storageKey); if (saved !== null && (saved === '' || TL.subs[saved])) langSel.value = saved; } catch (e) {}
+
+function fit() {
+  const v = $('view');
+  const s = Math.min(v.clientWidth / 1920, v.clientHeight / 1080);
+  stage.style.transform = `scale(${s})`;
+  stage.style.margin = `${(v.clientHeight - 1080) / 2}px ${(v.clientWidth - 1920) / 2}px`;
+}
+addEventListener('resize', fit); fit();
+
+const scenes = [...document.querySelectorAll('.scene')].map(el => {
+  const sc = TL.scenes.find(s => s.id === el.dataset.id);
+  if (!sc) throw new Error('scene not in the timeline: ' + el.dataset.id);
+  const at = (cue, d) => (cue == null ? sc.start + 0.3 : (sc.cues[+cue] ?? sc.start)) + (+d || 0);
+  const items = [...el.querySelectorAll('.a')].map(a => ({ el: a, on: at(a.dataset.cue, a.dataset.d),
+    off: a.dataset.off != null ? at(a.dataset.off, 0) - 0.3 : Infinity }));
+  // .now-able: highlighted from its cue until the next sentence (or data-until) starts
+  const nows = [...el.querySelectorAll('.now-able')].map(n => {
+    const c = +(n.dataset.cue ?? 0), u = n.dataset.until != null ? +n.dataset.until : c + 1;
+    return { el: n, on: at(c, n.dataset.d), off: u < sc.cues.length ? sc.cues[u] : sc.end };
+  });
+  return { el, sc, items, nows };
+});
+
+function render(t) {
+  for (const s of scenes) {
+    const show = t >= s.sc.start - 0.05 && t < s.sc.end;
+    s.el.classList.toggle('show', show);
+    s.el.classList.toggle('vis', show && t < s.sc.end - FADE);
+    if (!show) continue;
+    for (const i of s.items) { i.el.classList.toggle('on', t >= i.on && t < i.off); i.el.classList.toggle('off', t >= i.off); }
+    for (const n of s.nows) n.el.classList.toggle('now', t >= n.on && t < n.off);
+  }
+  const lang = langSel.value;
+  const cue = lang ? TL.subs[lang].find(c => t >= c.start && t < c.end) : null;
+  $('caption').textContent = cue ? cue.text : '';
+  $('fill').style.width = (100 * t / TL.duration) + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(TL.duration);
+  const ch = [...TL.chapters].reverse().find(c => t >= c.t - 0.01);
+  document.querySelectorAll('#chapters button').forEach(b => b.setAttribute('aria-current', String(ch && +b.dataset.t === ch.t)));
+}
+const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+
+// chapter buttons, labelled in the subtitle language (or the page's language without subtitles)
+const chapBar = $('chapters');
+function labelChapters() {
+  const l = langSel.value || TL.lang;
+  chapBar.querySelectorAll('button').forEach((b, k) => { const lb = TL.chapters[k].labels; b.textContent = lb[l] || lb[TL.lang] || Object.values(lb)[0]; });
+}
+for (const c of TL.chapters) {
+  const b = document.createElement('button'); b.type = 'button'; b.dataset.t = c.t;
+  b.onclick = () => seek(c.t); chapBar.appendChild(b);
+  const m = document.createElement('div'); m.className = 'mark'; m.style.left = (100 * c.t / TL.duration) + '%';
+  $('track').appendChild(m);
+}
+labelChapters();
+
+function seek(t) { audio.currentTime = Math.max(0, Math.min(TL.duration - 0.05, t)); render(audio.currentTime); }
+function toggle() { audio.paused ? audio.play() : audio.pause(); }
+const track = $('track');
+track.onclick = e => { const r = track.getBoundingClientRect(); seek(TL.duration * (e.clientX - r.left) / r.width); };
+track.onkeydown = e => { if (e.key === 'ArrowRight') seek(audio.currentTime + 5); if (e.key === 'ArrowLeft') seek(audio.currentTime - 5); };
+$('play').onclick = toggle;
+$('startBtn').onclick = () => { $('start').remove(); audio.play(); };
+let uiTimer, hintTimer, wasHidden = false;
+stage.onclick = () => { if (!wasHidden) toggle(); };   // with the bar hidden, a tap only shows it
+addEventListener('keydown', e => { if (e.code === 'Space' && e.target.tagName !== 'BUTTON') { e.preventDefault(); toggle(); } });
+audio.onplay = () => { const s = $('start'); if (s) s.remove(); $('play').textContent = '❚❚'; $('play').setAttribute('aria-label', UI.pause); };
+audio.onpause = () => { $('play').textContent = '▶'; $('play').setAttribute('aria-label', UI.play); };
+langSel.onchange = () => { try { localStorage.setItem(TL.storageKey, langSel.value); } catch (e) {} labelChapters(); render(audio.currentTime); };
+
+// Full screen of the whole page (stage, subtitles and controls); F key. iPhone does not allow full
+// screen for a web page (only for <video>): there, and in any browser that refuses it, an immersive
+// mode is used: the stage fills the window, the bar hides while playing (a tap brings it back).
+const fsBtn = $('fs'), fsHint = $('fsHint');
+const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+function sessionGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+function sessionSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+function showUi() {
+  body.classList.remove('ui-hidden');
+  clearTimeout(uiTimer);
+  if (body.classList.contains('immersive') && !audio.paused) uiTimer = setTimeout(() => body.classList.add('ui-hidden'), 3000);
+}
+function setImmersive(on) {
+  body.classList.toggle('immersive', on);
+  fsBtn.setAttribute('aria-pressed', String(on));
+  clearTimeout(hintTimer);
+  if (on && !sessionGet('fsHint')) {
+    fsHint.hidden = false; sessionSet('fsHint', '1');
+    hintTimer = setTimeout(() => { fsHint.hidden = true; }, 8000);
+  } else fsHint.hidden = true;
+  showUi(); fit();
+}
+function toggleFs() {
+  if (body.classList.contains('immersive')) return setImmersive(false);
+  if (isFs()) return (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  const el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!req || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) return setImmersive(true);
+  let p;
+  try { p = req.call(el); } catch (e) { return setImmersive(true); }
+  if (p && typeof p.catch === 'function') p.catch(() => setImmersive(true));
+  else setTimeout(() => { if (!isFs()) setImmersive(true); }, 500);
+}
+fsBtn.onclick = toggleFs;
+for (const ev of ['fullscreenchange', 'webkitfullscreenchange'])
+  document.addEventListener(ev, () => fsBtn.setAttribute('aria-pressed', String(isFs())));
+audio.addEventListener('play', showUi); audio.addEventListener('pause', showUi);
+addEventListener('pointerdown', () => { wasHidden = body.classList.contains('ui-hidden'); showUi(); }, true);
+addEventListener('keydown', e => {
+  if (e.code === 'KeyF' && !e.ctrlKey && !e.metaKey && !e.altKey && e.target.tagName !== 'SELECT') toggleFs();
+  if (e.key === 'Escape' && body.classList.contains('immersive')) setImmersive(false);
+});
+
+// ?t=SECONDS starts there; ?shot: still frames for checks and recording (no transitions, no start
+// button); ?subs=xx|none picks the subtitles. window.render(t) is the entry point of the tools.
+const params = new URLSearchParams(location.search);
+if (params.has('subs')) langSel.value = params.get('subs') === 'none' ? '' : params.get('subs');
+if (params.has('shot')) {
+  const st = document.createElement('style'); st.textContent = '*{transition:none!important}'; document.head.appendChild(st);
+  $('start').remove();
+}
+window.render = render;
+let manual = false;
+window.manualClock = () => { manual = true; };          // tools drive render(t) themselves
+(function loop() { if (!manual) render(audio.currentTime); requestAnimationFrame(loop); })();
+const q = parseFloat(params.get('t'));
+if (q > 0) audio.addEventListener('loadedmetadata', () => seek(q), { once: true });
+</script>
+</body>
+</html>

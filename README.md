@@ -1,0 +1,30 @@
+# Agent skills
+
+Skills for AI agents, in the open Agent Skills format (`SKILL.md` plus optional
+`scripts/`, `references/` and `assets/`). The same folder works in Muse, Claude Code,
+OpenAI Codex and Gemini CLI; only the destination folder changes.
+
+Skills para agentes de IA, en el formato abierto Agent Skills (`SKILL.md` más
+`scripts/`, `references/` y `assets/` opcionales). La misma carpeta vale para Muse,
+Claude Code, OpenAI Codex y Gemini CLI; solo cambia la carpeta de destino.
+
+## Skills
+
+| Skill | What it does / Qué hace |
+|---|---|
+| [explainer-video](explainer-video/) | Turn a document, script or web page into a narrated HTML presentation (MP4 when needed), with subtitles, chapters, procedural music with golden-ratio styles and configurable chord progressions, a control panel, local and cloud voices and an optional local cloned voice. / Convierte un documento, guion o página web en una presentación HTML narrada (MP4 si hace falta), con subtítulos, capítulos, música procedural con estilos áureos y progresiones configurables, panel de control, voces locales y en la nube y voz clonada local opcional. |
+
+## Install / Instalación
+
+Copy the skill folder to where your agent looks for skills:
+
+- Muse: `~/workspace/custom-skills/<skill>/`
+- Claude Code: `~/.claude/skills/<skill>/`
+- OpenAI Codex: `~/.agents/skills/<skill>/`
+- Gemini CLI: `~/.agents/skills/<skill>/` (or `~/.gemini/skills/`)
+
+Each skill's README explains its own setup.
+
+## License / Licencia
+
+MIT, unless a skill says otherwise.

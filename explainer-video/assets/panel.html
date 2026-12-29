@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de control · Explainer videos</title>
+<style>
+  :root { --bg:#0B101D; --bg2:#111A2C; --card:#151F33; --card2:#1C2942; --line:#2C3D5E;
+          --text:#F3F6FC; --muted:#A9B7CC; --accent:#38BDF8; --accent2:#A78BFA; --ok:#34D399; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; color:var(--text);
+         background:radial-gradient(900px 550px at 88% -12%, rgba(56,189,248,.13), transparent 62%),
+                    radial-gradient(800px 520px at -12% 112%, rgba(167,139,250,.11), transparent 60%),
+                    linear-gradient(160deg,var(--bg),var(--bg2)); min-height:100vh; }
+  main { max-width:1180px; margin:0 auto; padding:36px 24px 90px; }
+  h1 { font-size:34px; margin:0 0 6px; letter-spacing:-.4px; }
+  .sub { color:var(--muted); margin:0 0 30px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  @media (max-width:860px){ .grid{grid-template-columns:1fr} }
+  section { background:var(--card); border:1px solid var(--line); border-radius:20px;
+            padding:24px 26px; box-shadow:0 18px 44px rgba(0,0,0,.28); }
+  section h2 { margin:0 0 4px; font-size:21px; }
+  section p { color:var(--muted); margin:0 0 18px; font-size:14.5px; line-height:1.45; }
+  label { display:block; font-size:14px; font-weight:600; margin:16px 0 7px; }
+  select, input[type=text] { width:100%; padding:11px 13px; border-radius:11px; border:1px solid var(--line);
+            background:var(--bg2); color:var(--text); font-size:15.5px; }
+  input[type=range] { width:100%; accent-color:var(--accent); }
+  .val { color:var(--accent); font-weight:700; }
+  .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .check { display:flex; gap:10px; align-items:center; font-weight:600; margin:14px 0 4px; cursor:pointer; }
+  .check input { width:19px; height:19px; accent-color:var(--accent); }
+  button { padding:11px 20px; border-radius:12px; border:1.5px solid var(--accent);
+           background:rgba(56,189,248,.1); color:var(--accent); font-weight:700; font-size:15px; cursor:pointer; }
+  button:hover { background:rgba(56,189,248,.2); }
+  button.primary { background:var(--accent); color:#06202F; }
+  .colors { display:grid; grid-template-columns:1fr 1fr; gap:6px 20px; }
+  .colors label { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  input[type=color] { width:52px; height:34px; border:1px solid var(--line); border-radius:9px;
+                      background:var(--bg2); padding:2px; cursor:pointer; }
+  #preview { border-radius:20px; padding:30px; margin-top:6px; transition:all .25s; }
+  #preview .kicker { font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:700; }
+  #preview .title { font-size:30px; font-weight:800; margin:8px 0 4px; }
+  #preview .rule { width:64px; height:4px; border-radius:2px; margin:14px 0 20px; }
+  #preview .pcard { padding:20px 24px; box-shadow:0 14px 34px rgba(0,0,0,.28); }
+  #preview .pcard h3 { margin:0 0 6px; font-size:19px; }
+  #preview .pcard p { margin:0; font-size:15px; }
+  #preview .pill { display:inline-block; margin-top:16px; padding:6px 16px; border-radius:999px;
+                   border:1.5px solid; font-size:14px; font-weight:600; }
+  footer { position:fixed; left:0; right:0; bottom:0; padding:16px 24px; display:flex; gap:12px;
+           align-items:center; justify-content:center; background:rgba(7,11,20,.92);
+           border-top:1px solid var(--line); flex-wrap:wrap; }
+  #status { color:var(--muted); font-size:14.5px; min-width:220px; text-align:center; }
+  #status.ok { color:var(--ok); }
+  .note { font-size:13.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Panel de control · Explainer videos</h1>
+  <p class="sub">Estos ajustes son los valores por defecto de la skill. Lo que pidas en un vídeo concreto manda sobre el panel.</p>
+  <div class="grid">
+
+    <section>
+      <h2>Formato y voz</h2>
+      <p>HTML es el formato por defecto; MP4 solo si lo pides o es necesario. Álvaro es una voz en la nube: el texto de cada frase nueva se envía a Microsoft una vez y queda en caché.</p>
+      <label>Formato por defecto</label>
+      <select id="format">
+        <option value="html">HTML (presentación con audio)</option>
+        <option value="mp4">MP4 (vídeo 1080p)</option>
+      </select>
+      <label>Voz por defecto</label>
+      <select id="voice">
+        <option value="edge:es-ES-AlvaroNeural">Álvaro · español de España (Microsoft)</option>
+        <option value="edge:es-ES-ElviraNeural">Elvira · español de España (Microsoft)</option>
+        <option value="edge:es-ES-XimenaNeural">Ximena · español de España (Microsoft)</option>
+        <option value="user:voz-clonada">Tu voz clonada · local, minutos por frase</option>
+        <option value="piper:es_ES-davefx-medium">Davefx · local, para material confidencial</option>
+        <option value="piper:es_ES-sharvard-medium">Sharvard · local</option>
+        <option value="piper:es_ES-carlfm-medium">Carlfm · local</option>
+      </select>
+      <label>Velocidad de Álvaro: <span class="val" id="rateVal">+10 %</span></label>
+      <input type="range" id="rate" min="-20" max="30" step="5" value="10">
+      <label class="check"><input type="checkbox" id="subs" checked> Subtítulos activados por defecto</label>
+    </section>
+
+    <section>
+      <h2>Música de fondo</h2>
+      <p>Generada por procedimiento con ondas senoidales: sin ficheros ni licencias. Baja sola cuando la voz habla.</p>
+      <label class="check"><input type="checkbox" id="musicOn" checked> Música activada</label>
+      <label>Estilo</label>
+      <select id="musicStyle">
+        <option value="pad">Colchón clásico · Am–F–C–G, acordes de 8 s</option>
+        <option value="aureo">Áureo en el tiempo · duraciones Fibonacci 5-8-13-8</option>
+        <option value="fibonacci">Fibonacci en frecuencias · proporciones 3:5:8:13</option>
+        <option value="phi">φ exacto en frecuencias · cada nota × 1,618</option>
+        <option value="arpegio">Arpegio luminoso · notas punteadas</option>
+        <option value="pulso">Pulso suave · séptimas y bajo discreto</option>
+        <option value="drone">Drone cinematográfico · grave y lento</option>
+      </select>
+      <label>Progresión de acordes</label>
+      <select id="progression">
+        <option value="clasica">Clásica · Am–F–C–G</option>
+        <option value="andaluza">Andaluza · Am–G–F–E</option>
+        <option value="pachelbel">Pachelbel · D–A–Bm–F#m–G–D–G–A</option>
+        <option value="jazz">Jazz · Dm7–G7–Cmaj7</option>
+        <option value="epica">Épica · Dm–Bb–F–C</option>
+        <option value="luminosa">Luminosa · C–G–Am–F</option>
+        <option value="custom">Personalizada…</option>
+      </select>
+      <input type="text" id="progressionCustom" placeholder="Escribe tus acordes: Em C G D" style="margin-top:10px;display:none">
+      <label>Volumen: <span class="val" id="volVal">50 %</span></label>
+      <input type="range" id="musicVol" min="0" max="100" step="5" value="50">
+      <div class="row" style="margin-top:16px">
+        <button type="button" id="playMusic">▶ Escuchar el estilo</button>
+        <span class="note">Muestra corta generada en tu navegador.</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Diseño</h2>
+      <p>El aspecto neutro, sin marca de empresa. Elige una paleta o ajusta los colores a mano.</p>
+      <label>Paleta</label>
+      <select id="preset">
+        <option value="tinta">Tinta y cielo · la actual</option>
+        <option value="claro">Claro · fondo papel</option>
+        <option value="calido">Cálido · ámbar y terracota</option>
+        <option value="mono">Monocromo · gris y blanco</option>
+        <option value="custom">Personalizada</option>
+      </select>
+      <div class="colors">
+        <label>Fondo <input type="color" id="c_bg_top" value="#0B101D"></label>
+        <label>Fondo 2 <input type="color" id="c_bg_bot" value="#111A2C"></label>
+        <label>Tarjeta <input type="color" id="c_card" value="#151F33"></label>
+        <label>Tarjeta alta <input type="color" id="c_card_hi" value="#1C2942"></label>
+        <label>Líneas <input type="color" id="c_line" value="#2C3D5E"></label>
+        <label>Texto <input type="color" id="c_text" value="#F3F6FC"></label>
+        <label>Texto suave <input type="color" id="c_muted" value="#A9B7CC"></label>
+        <label>Acento <input type="color" id="c_accent" value="#38BDF8"></label>
+        <label>Acento 2 <input type="color" id="c_accent2" value="#A78BFA"></label>
+      </div>
+      <label>Esquinas de las tarjetas</label>
+      <select id="shape">
+        <option value="round">Redondeadas</option>
+        <option value="chamfer">Con chaflán</option>
+      </select>
+      <label>Radio / chaflán: <span class="val" id="radiusVal">20 px</span></label>
+      <input type="range" id="radius" min="0" max="36" step="2" value="20">
+    </section>
+
+    <section>
+      <h2>Vista previa</h2>
+      <p>Así se verán las escenas con este diseño.</p>
+      <div id="preview">
+        <div class="kicker" id="pvKicker">Capítulo 1 · Ejemplo</div>
+        <div class="title" id="pvTitle">Tu voz clonada, en tu equipo</div>
+        <div class="rule" id="pvRule"></div>
+        <div class="pcard" id="pvCard">
+          <h3>Las cuatro piezas</h3>
+          <p id="pvMuted">La referencia, su transcripción, el modelo y el script.</p>
+          <span class="pill" id="pvPill">Todo en local</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <button type="button" class="primary" id="save">Guardar en la skill</button>
+  <button type="button" id="download">Descargar config.json</button>
+  <label style="margin:0"><button type="button" id="importBtn">Importar…</button>
+    <input type="file" id="importFile" accept=".json" hidden></label>
+  <span id="status">Sin guardar todavía.</span>
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+const PRESETS = {
+  tinta:  {bg_top:"#0B101D",bg_bot:"#111A2C",card:"#151F33",card_hi:"#1C2942",line:"#2C3D5E",text:"#F3F6FC",muted:"#A9B7CC",accent:"#38BDF8",accent2:"#A78BFA"},
+  claro:  {bg_top:"#F4F1EA",bg_bot:"#E9E2D4",card:"#FFFFFF",card_hi:"#FBF8F1",line:"#D8CFBC",text:"#1E2430",muted:"#5B6472",accent:"#2563EB",accent2:"#B45309"},
+  calido: {bg_top:"#1A120B",bg_bot:"#271A10",card:"#2E2015",card_hi:"#3A291A",line:"#5A4030",text:"#FBF3E7",muted:"#CBB59C",accent:"#F59E0B",accent2:"#F87171"},
+  mono:   {bg_top:"#0A0A0B",bg_bot:"#141416",card:"#1B1B1E",card_hi:"#242428",line:"#3A3A40",text:"#F5F5F4",muted:"#A8A8AD",accent:"#E7E5E4",accent2:"#8E8E96"}
+};
+const COLOR_KEYS = Object.keys(PRESETS.tinta);
+
+function collect() {
+  const [engine, voice] = $("voice").value.split(":");
+  const colors = {};
+  for (const k of COLOR_KEYS) colors[k] = $( "c_" + k).value.toUpperCase();
+  colors.dim = colors.muted; colors.primary = colors.accent;
+  colors.success = "#34D399"; colors.warning = "#FBBF24"; colors.danger = "#F87171";
+  colors.paper = colors.text; colors.ink = colors.bg_top; colors.page = colors.bg_top;
+  const shape = $("shape").value, r = +$("radius").value;
+  return {
+    format: $("format").value,
+    voice: {engine, voice, rate: ($("rate").value >= 0 ? "+" : "") + $("rate").value + "%"},
+    subtitles: {enabled: $("subs").checked, lang: "es"},
+    music: {enabled: $("musicOn").checked, style: $("musicStyle").value,
+            progression: $("progression").value === "custom"
+              ? $("progressionCustom").value.trim() : $("progression").value,
+            volume: +$("musicVol").value / 100},
+    design: {preset: $("preset").value, colors,
+             shape: shape === "chamfer" ? {cards:"chamfer", chamfer:r, radius:r}
+                                        : {cards:"round", radius:r}}
+  };
+}
+function apply(cfg) {
+  if (!cfg) return;
+  if (cfg.format) $("format").value = cfg.format;
+  if (cfg.voice) {
+    $("voice").value = cfg.voice.engine + ":" + cfg.voice.voice;
+    if (cfg.voice.rate) $("rate").value = parseInt(cfg.voice.rate) || 0;
+  }
+  if (cfg.subtitles) $("subs").checked = cfg.subtitles.enabled !== false;
+  if (cfg.music) {
+    $("musicOn").checked = cfg.music.enabled !== false;
+    if (cfg.music.style) $("musicStyle").value = cfg.music.style;
+    if (cfg.music.progression) {
+      const known = ["clasica","andaluza","pachelbel","jazz","epica","luminosa"];
+      if (known.includes(cfg.music.progression)) $("progression").value = cfg.music.progression;
+      else { $("progression").value = "custom"; $("progressionCustom").value = cfg.music.progression; }
+    }
+    if (cfg.music.volume != null) $("musicVol").value = Math.round(cfg.music.volume * 100);
+  }
+  const d = cfg.design || {};
+  if (d.preset) $("preset").value = d.preset;
+  if (d.colors) for (const k of COLOR_KEYS)
+    if (d.colors[k]) $("c_" + k).value = d.colors[k];
+  if (d.shape) {
+    $("shape").value = d.shape.cards || "round";
+    $("radius").value = d.shape.radius ?? d.shape.chamfer ?? 20;
+  }
+  refresh();
+}
+function refresh() {
+  $("rateVal").textContent = ($("rate").value >= 0 ? "+" : "") + $("rate").value + " %";
+  $("volVal").textContent = $("musicVol").value + " %";
+  $("radiusVal").textContent = $("radius").value + " px";
+  const c = {};
+  for (const k of COLOR_KEYS) c[k] = $("c_" + k).value;
+  const pv = $("preview"), r = +$("radius").value, chamfer = $("shape").value === "chamfer";
+  pv.style.background = `linear-gradient(160deg, ${c.bg_top}, ${c.bg_bot})`;
+  pv.style.color = c.text;
+  $("pvKicker").style.color = c.accent;
+  $("pvRule").style.background = `linear-gradient(90deg, ${c.accent}, ${c.accent2})`;
+  const card = $("pvCard");
+  card.style.background = c.card; card.style.border = "1px solid " + c.line;
+  card.style.borderRadius = chamfer ? "0" : r + "px";
+  card.style.clipPath = chamfer
+    ? `polygon(${r}px 0,100% 0,100% calc(100% - ${r}px),calc(100% - ${r}px) 100%,0 100%,0 ${r}px)` : "none";
+  $("pvMuted").style.color = c.muted;
+  const pill = $("pvPill");
+  pill.style.color = c.accent; pill.style.borderColor = c.accent;
+}
+$("preset").addEventListener("change", () => {
+  const p = PRESETS[$("preset").value];
+  if (p) for (const k of COLOR_KEYS) $("c_" + k).value = p[k];
+  refresh();
+});
+for (const k of COLOR_KEYS)
+  $("c_" + k).addEventListener("input", () => { $("preset").value = "custom"; refresh(); });
+document.querySelectorAll("select,input").forEach(el => el.addEventListener("input", refresh));
+$("progression").addEventListener("change", () =>
+  $("progressionCustom").style.display = $("progression").value === "custom" ? "" : "none");
+
+function status(msg, ok) { const s = $("status"); s.textContent = msg; s.className = ok ? "ok" : ""; }
+$("save").addEventListener("click", async () => {
+  const cfg = collect();
+  try {
+    const r = await fetch("/config", {method:"POST", headers:{"Content-Type":"application/json"},
+                                      body: JSON.stringify(cfg)});
+    if (!r.ok) throw new Error(r.status);
+    status("Guardado en la skill. Los próximos explainers usarán estos ajustes.", true);
+  } catch (e) {
+    localStorage.setItem("explainer-panel", JSON.stringify(cfg));
+    status("Este panel no está conectado a la skill: descarga config.json o ábrelo con panel.py.");
+  }
+});
+$("download").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(collect(), null, 2)], {type:"application/json"}));
+  a.download = "config.json"; a.click(); URL.revokeObjectURL(a.href);
+});
+$("importBtn").addEventListener("click", () => $("importFile").click());
+$("importFile").addEventListener("change", async e => {
+  apply(JSON.parse(await e.target.files[0].text()));
+  status("Configuración importada. Pulsa Guardar para aplicarla.", true);
+});
+
+/* Muestra de música en el navegador: la misma idea que el motor, en corto. */
+let audioCtx = null, playing = [];
+$("playMusic").addEventListener("click", () => {
+  if (playing.length) { playing.forEach(o => { try { o.stop(); } catch(e){} }); playing = [];
+    $("playMusic").textContent = "▶ Escuchar el estilo"; return; }
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  const ctx = audioCtx, t0 = ctx.currentTime + 0.05, style = $("musicStyle").value;
+  const vol = (+$("musicVol").value / 100) * 0.16;
+  const phi = (1 + Math.sqrt(5)) / 2;
+  const PROGS = {clasica:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],
+                 andaluza:[[57,60,64],[55,59,62],[53,57,60],[52,56,59]],
+                 pachelbel:[[50,54,57],[57,61,64],[59,62,66],[54,57,61]],
+                 jazz:[[50,53,57,60],[55,59,62,65],[48,52,55,59],[48,52,55,59]],
+                 epica:[[50,53,57],[58,62,65],[53,57,60],[48,52,55]],
+                 luminosa:[[48,52,55],[55,59,62],[57,60,64],[53,57,60]]};
+  const chords = PROGS[$("progression").value] || PROGS.clasica;
+  const roots = chords.map(c => 440 * Math.pow(2, (c[0] - 12 - 69) / 12));
+  const mf = m => 440 * Math.pow(2, (m - 69) / 12);
+  function tone(f, start, dur, gain, decay) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = f; o.type = "sine";
+    g.gain.setValueAtTime(0, start);
+    g.gain.linearRampToValueAtTime(gain, start + (decay ? 0.02 : dur * 0.35));
+    g.gain.linearRampToValueAtTime(0.0001, start + dur);
+    o.connect(g).connect(ctx.destination); o.start(start); o.stop(start + dur + 0.1);
+    playing.push(o);
+  }
+  const durs = style === "aureo" ? [2.5, 4, 6.5, 4] : [4, 4, 4, 4];
+  let t = t0;
+  roots.forEach((root, k) => {
+    const d = durs[k];
+    let freqs;
+    if (style === "phi") freqs = [0.5, 1, phi, phi * phi].map(r => root * r);
+    else if (style === "fibonacci") freqs = [0.5, 1, 5/3, 8/3, 13/3].map(r => root * r);
+    else if (style === "drone") freqs = [root, root * 1.5, root * 2];
+    else freqs = chords[k].map(mf).concat([mf(chords[k][0] - 12)]);
+    freqs.forEach(f => tone(f, t, d + 1.2, vol / freqs.length * 2.2, false));
+    if (style === "arpegio")
+      [0,1,2,1,2,3,2,1].forEach((p, i) =>
+        tone(mf(chords[k][p % chords[k].length] + 12), t + i * 0.5, 1.4, vol * 0.55, true));
+    if (style === "pulso")
+      for (let b = 0; b < 4; b++) tone(mf(chords[k][0] - 12), t + b, 1.0, vol * (b % 2 ? 0.5 : 0.9), true);
+    t += d;
+  });
+  $("playMusic").textContent = "■ Parar";
+  setTimeout(() => { playing = []; $("playMusic").textContent = "▶ Escuchar el estilo"; },
+             (t - t0 + 1.5) * 1000);
+});
+
+(async () => {
+  try {
+    const r = await fetch("/config");
+    if (r.ok) { apply(await r.json()); status("Ajustes actuales de la skill cargados.", true); return; }
+    throw 0;
+  } catch (e) {
+    const saved = localStorage.getItem("explainer-panel");
+    if (saved) apply(JSON.parse(saved));
+    refresh();
+  }
+})();
+</script>
+</body>
+</html>

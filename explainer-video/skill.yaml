@@ -1,0 +1,5 @@
+name: "explainer_video"
+title: "Explainer videos"
+description: "Turn a document, script or web page into a narrated HTML presentation by default (MP4 1080p, optional vertical, only when necessary or asked), with subtitles, chapters, procedural background music with configurable styles and chord progressions, a control panel for defaults (format, voice, music, design), local Piper voices, Microsoft Edge voices and an optional local cloned voice (Qwen3-TTS). Use it whenever the user asks for an explainer, tutorial, walkthrough or onboarding video or to fix one made this way."
+category: "Media"
+include_in_prompt: true

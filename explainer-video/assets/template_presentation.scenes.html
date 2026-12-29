@@ -1,0 +1,118 @@
+<!-- Scenes of "__TITLE__" (presentation.py, references/html-presentations.md).
+     One <section> per scene id of SCENE_DEFS. class="a" data-cue="N" appears when sentence N (from 0) of
+     that scene's Voice line starts; data-d adds seconds; data-off="N" hides it again; class="now-able"
+     highlights the element while its sentence is spoken. {{LOGO}} = brand logo. -->
+<style>
+  /* styles of this presentation only */
+</style>
+
+<!-- E00 cold open: one line per sentence, each replacing the previous -->
+<section class="scene bg-cold cold" data-id="E00">
+  <div class="line a" data-cue="0" data-off="1"><small>BEFORE</small>…</div>
+  <div class="line a" data-cue="1" data-off="2"><small>AFTER</small>…</div>
+  <div class="line a mint" data-cue="2"><small>DIFFERENCE</small>…</div>
+</section>
+
+<!-- E01 title -->
+<section class="scene bg-chev" data-id="E01">
+  <div class="center"><div>
+    <div class="a" style="font-size:110px;font-weight:800;letter-spacing:-1px">__TITLE__</div>
+    <div class="a mint" data-d="0.5" style="font-size:44px;font-weight:600;margin-top:18px">Subtitle</div>
+    <div class="a" data-cue="1" style="margin-top:44px"><span class="pill">Scope · one line</span></div>
+  </div></div>
+  <img class="logo" src="{{LOGO}}" alt="">
+</section>
+
+<!-- E02 comparison, one row per sentence -->
+<section class="scene bg-dark" data-id="E02">
+  <div class="h"><div class="kicker">Kicker</div><div class="title">Title</div><div class="rule"></div></div>
+  <div class="stack" style="top:240px">
+    <div class="card a"><div class="in">
+      <table class="t cmp">
+        <tr><th></th><th class="side">A</th><th class="vd"></th><th class="side b">B</th><th class="n">B − A</th></tr>
+        <tr class="a now-able" data-cue="0"><td class="lbl">First value</td><td class="va">1</td><td class="vd"><i class="eq">=</i></td><td class="vb">1</td><td class="n">0</td></tr>
+        <tr class="a now-able" data-cue="1"><td class="lbl">Second value</td><td class="va">2</td><td class="vd"><i class="ne">≠</i></td><td class="vb">3</td><td class="n ok">+1</td></tr>
+        <tr class="sum a" data-cue="2"><td>Total</td><td class="va">3</td><td class="vd"><i class="ne">≠</i></td><td class="vb">4</td><td class="n ok">+1</td></tr>
+      </table>
+    </div></div>
+    <div class="a" data-cue="2" data-d="1"><span class="pill amber">What it means</span></div>
+  </div>
+  <img class="logo" src="{{LOGO}}" alt="">
+</section>
+
+<!-- CH1 chapter card (the voice reads the script's "## Chapter 1, ..." heading) -->
+<section class="scene bg-chev chap" data-id="CH1">
+  <img class="logo top" src="{{LOGO}}" alt="">
+  <div class="center"><div>
+    <div class="no a">CHAPTER I</div>
+    <div class="name a" data-d="0.2">__CHAPTER_1__</div>
+    <div class="bar a" data-d="0.4"></div>
+    <div class="sub a" data-d="0.6">Subtitle</div>
+  </div></div>
+</section>
+
+<!-- E03 cards side by side -->
+<section class="scene bg-dark" data-id="E03">
+  <div class="h"><div class="kicker">Kicker</div><div class="title">Title</div><div class="rule"></div></div>
+  <div class="card a" data-cue="0" style="left:80px;top:250px;width:840px;height:520px"><div class="in"><h3>Left</h3><p>Text</p></div></div>
+  <div class="card hot a" data-cue="1" style="left:1000px;top:250px;width:840px;height:520px"><div class="in"><h3>Right</h3><p>Text</p></div></div>
+  <img class="logo" src="{{LOGO}}" alt="">
+</section>
+
+<!-- E04 diverging bars: --w is the bar length in px (the largest about 600) -->
+<section class="scene bg-dark" data-id="E04">
+  <div class="h"><div class="kicker">Summary</div><div class="title">Where the difference is</div><div class="rule"></div></div>
+  <div class="bars">
+    <div class="brow a" data-cue="0" style="--w:600px"><div class="lbl">Negative<small>detail</small></div><div class="axis"></div><div class="b neg"></div><div class="v bad" style="right:1080px">−100</div></div>
+    <div class="brow a" data-cue="1" style="--w:120px"><div class="lbl">Positive<small>detail</small></div><div class="axis"></div><div class="b pos"></div><div class="v ok" style="left:1440px">+20</div></div>
+  </div>
+  <img class="logo" src="{{LOGO}}" alt="">
+</section>
+
+<!-- E05 application dialog: shown whole from the start, each field highlighted while the voice names
+     it, the Save row on the last sentence. Every label verbatim from the application's resource file
+     (labels=[...] in P.main checks them); values realistic, never a raw ":placeholder". -->
+<section class="scene bg-dark" data-id="E05">
+  <div class="h"><div class="kicker">Kicker</div><div class="title">Title</div><div class="rule"></div></div>
+  <div class="app a" style="left:360px;top:230px;width:1200px">
+    <div class="top">Page › <b>Dialog title</b><span class="x">×</span></div>
+    <div class="body">
+      <div class="tabs"><span class="on">First tab</span><span>Second tab</span></div>
+      <div class="grid2">
+        <div class="fld now-able ring" data-cue="0"><label>First field</label><div class="v">Value</div><div class="h2">Hint text</div></div>
+        <div class="fld now-able ring" data-cue="1"><label>Second field</label><div class="v empty">Empty</div></div>
+      </div>
+      <div class="cbx"><span class="b on"></span><span class="t2">Ticked option <span class="p">12,50 €</span><small>note</small></span></div>
+      <div class="cbx"><span class="b off"></span><span class="t2">Disabled option</span></div>
+    </div>
+    <div class="ftr a" data-cue="2"><span class="btn ghost">Cancel</span><span class="btn">Save</span></div>
+  </div>
+  <img class="logo" src="{{LOGO}}" alt="">
+</section>
+
+<!-- E06 versions over months: positions come from --months / --from / --to / --at, never from pixels -->
+<section class="scene bg-dark" data-id="E06">
+  <div class="h"><div class="kicker">Kicker</div><div class="title">One version ends, the next starts</div><div class="rule"></div></div>
+  <div class="stack" style="top:250px">
+    <div class="app a"><div class="body">
+      <div class="gantt" style="--months:6">
+        <div class="months"><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span></div>
+        <div class="grow"><div class="lbl">Version 1</div><div class="seg old" style="--from:0;--to:3"></div></div>
+        <div class="grow a" data-cue="1"><div class="lbl">Version 2</div><div class="seg" style="--from:3;--to:6"></div></div>
+        <div class="cut a" data-cue="1" style="--at:3"></div>
+      </div>
+      <div style="height:40px"></div>
+    </div></div>
+    <div class="toast a" data-cue="2" style="position:relative;right:auto;bottom:auto">Saved message</div>
+  </div>
+  <img class="logo" src="{{LOGO}}" alt="">
+</section>
+
+<!-- E99 closing -->
+<section class="scene bg-chev" data-id="E99">
+  <img class="logo top" src="{{LOGO}}" alt="">
+  <div class="center"><div>
+    <div class="a" style="font-size:64px;font-weight:700">__TITLE__.</div>
+    <div class="a mint" data-cue="1" style="font-size:56px;font-weight:700;margin-top:18px">The takeaway.</div>
+  </div></div>
+</section>
