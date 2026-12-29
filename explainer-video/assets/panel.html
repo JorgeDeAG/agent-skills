@@ -80,6 +80,16 @@
       </select>
       <label>Velocidad de Álvaro: <span class="val" id="rateVal">+10 %</span></label>
       <input type="range" id="rate" min="-20" max="30" step="5" value="10">
+      <label>Voz en inglés por defecto</label>
+      <select id="voiceEn">
+        <option value="edge:en-US-ChristopherNeural">Christopher · inglés de EE. UU. (Microsoft)</option>
+        <option value="edge:en-US-EricNeural">Eric · inglés de EE. UU. (Microsoft)</option>
+        <option value="edge:en-GB-RyanNeural">Ryan · inglés británico (Microsoft)</option>
+        <option value="edge:en-US-AriaNeural">Aria · inglés de EE. UU. (Microsoft)</option>
+        <option value="piper:en_US-ryan-high">Ryan · local, para material confidencial</option>
+      </select>
+      <label>Velocidad en inglés: <span class="val" id="rateEnVal">+0 %</span></label>
+      <input type="range" id="rateEn" min="-20" max="30" step="5" value="0">
       <label class="check"><input type="checkbox" id="subs" checked> Subtítulos activados por defecto</label>
     </section>
 
@@ -182,6 +192,7 @@ const COLOR_KEYS = Object.keys(PRESETS.tinta);
 
 function collect() {
   const [engine, voice] = $("voice").value.split(":");
+  const [engineEn, voiceEn] = $("voiceEn").value.split(":");
   const colors = {};
   for (const k of COLOR_KEYS) colors[k] = $( "c_" + k).value.toUpperCase();
   colors.dim = colors.muted; colors.primary = colors.accent;
@@ -191,6 +202,8 @@ function collect() {
   return {
     format: $("format").value,
     voice: {engine, voice, rate: ($("rate").value >= 0 ? "+" : "") + $("rate").value + "%"},
+    voices: {es: {engine, voice, rate: ($("rate").value >= 0 ? "+" : "") + $("rate").value + "%"},
+             en: {engine: engineEn, voice: voiceEn, rate: ($("rateEn").value >= 0 ? "+" : "") + $("rateEn").value + "%"}},
     subtitles: {enabled: $("subs").checked, lang: "es"},
     music: {enabled: $("musicOn").checked, style: $("musicStyle").value,
             progression: $("progression").value === "custom"
@@ -207,6 +220,10 @@ function apply(cfg) {
   if (cfg.voice) {
     $("voice").value = cfg.voice.engine + ":" + cfg.voice.voice;
     if (cfg.voice.rate) $("rate").value = parseInt(cfg.voice.rate) || 0;
+  }
+  if (cfg.voices && cfg.voices.en) {
+    $("voiceEn").value = cfg.voices.en.engine + ":" + cfg.voices.en.voice;
+    if (cfg.voices.en.rate) $("rateEn").value = parseInt(cfg.voices.en.rate) || 0;
   }
   if (cfg.subtitles) $("subs").checked = cfg.subtitles.enabled !== false;
   if (cfg.music) {
@@ -231,6 +248,7 @@ function apply(cfg) {
 }
 function refresh() {
   $("rateVal").textContent = ($("rate").value >= 0 ? "+" : "") + $("rate").value + " %";
+  $("rateEnVal").textContent = ($("rateEn").value >= 0 ? "+" : "") + $("rateEn").value + " %";
   $("volVal").textContent = $("musicVol").value + " %";
   $("radiusVal").textContent = $("radius").value + " px";
   const c = {};

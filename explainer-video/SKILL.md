@@ -38,8 +38,10 @@ the user changes a default in chat, update `config.json` to match.
   with a fine border and shadow. The chamfer survives only as a brand option
   (`shape.cards: "chamfer"` in a `brand.json`). To build a brand, follow
   `brands/README.md` and ask before making it the default.
-- **Voice:** the panel's voice, defaulting to Microsoft Edge `es-ES-AlvaroNeural` at
-  `rate="+10%"` (Spanish from Spain). Edge is a cloud voice: each new sentence's text is
+- **Voice:** the panel's voice per language (`config.json` `voices.es` / `voices.en`,
+  `E.configure_voice_from_config(lang=...)`), defaulting to Microsoft Edge
+  `es-ES-AlvaroNeural` at `rate="+10%"` for Spanish and `en-US-ChristopherNeural` at
+  `rate="+0%"` for English. Edge is a cloud voice: each new sentence's text is
   sent to Microsoft once, then cached. For internal or confidential material, say so
   before synthesising and use a local voice: a Piper voice (`get_voice.py <name>`) or the
   user's cloned voice (below), or keep names and figures on screen only.

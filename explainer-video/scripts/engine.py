@@ -1143,16 +1143,19 @@ def configure_voice(engine="piper", voice="en_US-ryan-high", pron=None, lang=Non
 
 
 def configure_voice_from_config(pron=None, lang=None):
-    """The panel's voice (config.json "voice"), defaulting to Álvaro at +10 %.
-    A video that needs another voice calls configure_voice itself."""
-    v = CONFIG.get("voice") or {}
+    """The panel's voice for a language (config.json "voices"[lang], falling back to the
+    legacy "voice"), defaulting to Álvaro at +10 % for Spanish and Christopher (en-US)
+    at +0 % for English. A video that needs another voice calls configure_voice itself."""
+    lang = lang or "es"
+    v = (CONFIG.get("voices") or {}).get(lang) or (CONFIG.get("voice") if lang == "es" else None) or {}
+    defaults = {"es": ("es-ES-AlvaroNeural", "+10%"), "en": ("en-US-ChristopherNeural", "+0%")}
+    dvoice, drate = defaults.get(lang, defaults["es"])
     engine = v.get("engine", "edge")
-    voice = v.get("voice", "es-ES-AlvaroNeural")
+    voice = v.get("voice", dvoice)
     settings = {}
     if engine == "edge":
-        settings["rate"] = v.get("rate", "+10%")
+        settings["rate"] = v.get("rate", drate)
     configure_voice(engine, voice, pron=pron, lang=lang, **settings)
-
 
 def spoken(text):
     for pat, rep in VOICE["pron"]:

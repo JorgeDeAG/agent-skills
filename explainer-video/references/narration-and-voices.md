@@ -21,22 +21,23 @@
 ## Choosing a voice
 
 Local Piper voices (nothing leaves this machine); Piper voices are neural (VITS) models
-that run offline. Installed for the user: `es_ES-davefx-medium`, `es_ES-sharvard-medium`,
-`es_ES-carlfm-medium` and `en_US-ryan-high` (unused unless he asks for English).
-the user's default voice is Microsoft's `es-ES-AlvaroNeural` at `rate="+10%"` (chosen
-2026-12-29 after comparing samples); Latin American voices are discarded at his say-so
-(daniela and claude were deleted), so only Spanish-from-Spain voices are offered.
-His cloned voice is integrated as an option (`configure_voice("clone", "voz-clonada")`,
-Qwen3-TTS local, reference recording): minutes per sentence on CPU, nothing leaves the
-machine, sentence cache makes corrections cheap. Álvaro stays the default. The last two rows are untested suggestions:
+that run offline: `es_ES-davefx-medium`, `es_ES-sharvard-medium`, `es_ES-carlfm-medium`
+and `en_US-ryan-high` are good starting points.
+The default panel voices are Microsoft Edge `es-ES-AlvaroNeural` at `rate="+10%"` for
+Spanish and `en-US-ChristopherNeural` at `rate="+0%"` for English, stored per language
+in `config.json` (`voices.es` / `voices.en`) and changeable in the control panel.
+The cloned voice is an option (`configure_voice("clone", "voz-clonada")`, Qwen3-TTS
+local, reference recording): minutes per sentence on CPU, nothing leaves the machine,
+sentence cache makes corrections cheap. The last two rows are untested suggestions:
 
 | Language | Voice | Notes |
 |---|---|---|
-| English (US) | `en_US-ryan-high` | clear male, the default |
+| English (US) | `en-US-ChristopherNeural` | preset English voice (Edge, cloud) |
+| English (US) | `en_US-ryan-high` | clear male, local |
 | English (US) | `en_US-lessac-high` | female |
 | English (UK) | `en_GB-alan-medium`, `en_GB-cori-high` | |
 | Spanish (Spain) | `es_ES-davefx-medium`, `es_ES-sharvard-medium`, `es_ES-carlfm-medium` | all installed |
-| Spanish (Latin America) | `es_AR-daniela-high`, `es_MX-claude-high` | discarded for the user, do not use |
+| Spanish (Latin America) | `es_AR-daniela-high`, `es_MX-claude-high` | |
 | German (untested) | `de_DE-thorsten-high` | |
 | French (untested) | `fr_FR-siwis-medium` | |
 
