@@ -1,0 +1,31 @@
+<!-- Formulario de contacto: pega este bloque en tu página.
+     Envía a /api/contacto sin salir de la página. -->
+<form id="contacto">
+  <label>Nombre <input name="nombre" required maxlength="120"></label>
+  <label>Correo <input name="email" type="email" required maxlength="200"></label>
+  <label>Mensaje <textarea name="mensaje" required maxlength="4000"></textarea></label>
+  <!-- Campo trampa antirrobots: oculto para personas -->
+  <input name="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+  <button type="submit">Enviar</button>
+  <p id="contacto-estado" role="status"></p>
+</form>
+<script>
+document.getElementById("contacto").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const estado = document.getElementById("contacto-estado");
+  estado.textContent = "Enviando…";
+  try {
+    const r = await fetch("/api/contacto", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.fromEntries(f)),
+    });
+    const datos = await r.json();
+    estado.textContent = datos.mensaje || (r.ok ? "Solicitud enviada" : "No se pudo enviar");
+    if (r.ok) e.target.reset();
+  } catch {
+    estado.textContent = "No se pudo enviar, inténtalo más tarde";
+  }
+});
+</script>

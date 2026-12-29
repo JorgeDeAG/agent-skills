@@ -18,6 +18,8 @@ carpetas `SKILL.md` (Claude Code, Codex u OpenCode apuntando a la API de DeepSee
 |---|---|
 | [explainer-video](explainer-video/) | Turn a document, script or web page into a narrated HTML presentation (MP4 when needed), with subtitles, chapters, procedural music with golden-ratio styles and configurable chord progressions, a control panel, local and cloud voices and an optional local cloned voice. / Convierte un documento, guion o página web en una presentación HTML narrada (MP4 si hace falta), con subtítulos, capítulos, música procedural con estilos áureos y progresiones configurables, panel de control, voces locales y en la nube y voz clonada local opcional. |
 
+| [website-domain-email-form](website-domain-email-form/) | Publish a static website on Cloudflare Pages with its own domain, domain email forwarding (Email Routing, no mailbox) and a Resend contact form (Pages Function, no server). / Publica una web estática en Cloudflare Pages con su dominio, reenvío de correo del dominio (Email Routing, sin buzón) y formulario de contacto con Resend (Pages Function, sin servidor). |
+
 ## Install / Instalación
 
 Copy the skill folder to where your agent looks for skills:

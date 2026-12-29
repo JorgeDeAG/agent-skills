@@ -1,0 +1,5 @@
+name: "website_domain_email_form"
+title: "Publish a website on Cloudflare with email and form"
+description: "Publish a website on Cloudflare Pages with its own domain, domain email forwarding with Email Routing and a Resend contact form, and use it when the user wants to create or complete their website with that solution."
+category: "Work and knowledge"
+include_in_prompt: true
